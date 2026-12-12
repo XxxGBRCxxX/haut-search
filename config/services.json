@@ -1,0 +1,265 @@
+{
+  "_note": "校内线上服务目录（2026-12-12 逐个探测，存活才写）。needLogin=true 的走统一认证；url 是实测能打开的那一层。",
+  "items": [
+    {
+      "name": "统一认证 / 办事大厅",
+      "sys": "办事大厅",
+      "url": "https://ehall.haut.edu.cn/main.html",
+      "needLogin": true,
+      "keywords": [
+        "统一认证",
+        "cas",
+        "登录",
+        "单点登录",
+        "办事大厅",
+        "网上办事"
+      ],
+      "note": "一个账号通 OA、教务、图书馆、学工"
+    },
+    {
+      "name": "学生工作平台（学工系统）",
+      "sys": "学工",
+      "url": "https://xgxt.haut.edu.cn/xsfw/sys/xggzptapp/index.do",
+      "needLogin": true,
+      "keywords": [
+        "学工",
+        "学生工作",
+        "学工系统",
+        "学生服务",
+        "综测",
+        "评奖评优",
+        "违纪",
+        "勤工助学",
+        "困难认定",
+        "宿舍",
+        "请假"
+      ],
+      "note": "学工线的主入口：请假、评奖评优、困难认定、勤工助学、宿舍都在这里"
+    },
+    {
+      "name": "网上办事大厅（OA 办事）",
+      "sys": "OA",
+      "url": "https://oa.haut.edu.cn/",
+      "needLogin": true,
+      "keywords": [
+        "oa",
+        "网上办事",
+        "流程",
+        "审批",
+        "用印",
+        "报销",
+        "公文"
+      ],
+      "note": "教职工流程；学生相关流程多数已搬进办事大厅"
+    },
+    {
+      "name": "一站式服务门户（个人中心）",
+      "sys": "门户",
+      "url": "https://portal.haut.edu.cn/",
+      "needLogin": true,
+      "keywords": [
+        "门户",
+        "个人中心",
+        "我的课表",
+        "一卡通",
+        "校园卡",
+        "余额",
+        "待办",
+        "消费"
+      ],
+      "note": "课表、一卡通、待办聚合页"
+    },
+    {
+      "name": "教务系统（选课/成绩/考试）",
+      "sys": "教务",
+      "url": "https://jwgl.haut.edu.cn/",
+      "needLogin": true,
+      "keywords": [
+        "教务",
+        "选课",
+        "成绩",
+        "考试",
+        "课表",
+        "培养方案",
+        "学籍",
+        "重修",
+        "辅修"
+      ],
+      "note": "校内网/校园网访问；校外先连 VPN"
+    },
+    {
+      "name": "校园 VPN（校外访问校内系统）",
+      "sys": "网络",
+      "url": "https://vpn.haut.edu.cn/",
+      "needLogin": true,
+      "keywords": [
+        "vpn",
+        "校外访问",
+        "内网",
+        "远程",
+        "校园网"
+      ],
+      "note": "在校外要进教务这类内网系统，先连它"
+    },
+    {
+      "name": "校园邮箱",
+      "sys": "网络",
+      "url": "https://mail.haut.edu.cn/",
+      "needLogin": true,
+      "keywords": [
+        "邮箱",
+        "邮件",
+        "edu 邮箱",
+        "学生邮箱",
+        "mail"
+      ],
+      "note": "学号@stu.haut.edu.cn 一类；激活与改密在统一认证里"
+    },
+    {
+      "name": "图书馆（借阅/检索/座位）",
+      "sys": "图书馆",
+      "url": "https://lib.haut.edu.cn/",
+      "needLogin": false,
+      "keywords": [
+        "图书馆",
+        "借书",
+        "续借",
+        "座位预约",
+        "知网",
+        "cnki",
+        "万方",
+        "检索",
+        "文献"
+      ],
+      "note": "馆藏检索公开；借阅与数据库要登录"
+    },
+    {
+      "name": "移动应用入口（app）",
+      "sys": "门户",
+      "url": "https://app.haut.edu.cn/",
+      "needLogin": true,
+      "keywords": [
+        "app",
+        "移动端",
+        "手机端",
+        "掌上工大"
+      ],
+      "note": "门户的移动端入口"
+    },
+    {
+      "name": "统一身份认证（CAS 登录页）",
+      "sys": "统一认证",
+      "url": "https://mycas.haut.edu.cn/cas/login",
+      "needLogin": false,
+      "keywords": [
+        "cas",
+        "统一身份认证",
+        "改密码",
+        "找回密码",
+        "账号"
+      ],
+      "note": "忘记密码、改密码都在这一页"
+    },
+    {
+      "name": "学生请假（办事大厅流程）",
+      "sys": "学工",
+      "url": "https://ehall.haut.edu.cn/main.html",
+      "needLogin": true,
+      "keywords": [
+        "请假",
+        "销假",
+        "离校",
+        "返校",
+        "外出",
+        "病假",
+        "事假"
+      ],
+      "note": "办事大厅里搜「学生请假」；审批链看学院"
+    },
+    {
+      "name": "节假日离返校登记",
+      "sys": "学工",
+      "url": "https://ehall.haut.edu.cn/main.html",
+      "needLogin": true,
+      "keywords": [
+        "离返校",
+        "节假日",
+        "假期",
+        "返校登记",
+        "去向"
+      ],
+      "note": "放假前后各一次，逾期会影响评奖"
+    },
+    {
+      "name": "校外住宿申请",
+      "sys": "学工",
+      "url": "https://ehall.haut.edu.cn/main.html",
+      "needLogin": true,
+      "keywords": [
+        "校外住宿",
+        "走读",
+        "租房",
+        "退宿"
+      ],
+      "note": "办事大厅流程；要家长知情同意材料"
+    },
+    {
+      "name": "体质健康测试免试申请",
+      "sys": "体育",
+      "url": "https://ehall.haut.edu.cn/main.html",
+      "needLogin": true,
+      "keywords": [
+        "体测",
+        "体质健康",
+        "免试",
+        "免测",
+        "体育"
+      ],
+      "note": "伤残/疾病需附医院证明"
+    },
+    {
+      "name": "勤工助学岗位申请",
+      "sys": "学工",
+      "url": "https://ehall.haut.edu.cn/main.html",
+      "needLogin": true,
+      "keywords": [
+        "勤工助学",
+        "助学",
+        "岗位",
+        "打工",
+        "补助"
+      ],
+      "note": "岗位按学期放，先困难认定更容易过"
+    },
+    {
+      "name": "荣誉称号 / 奖学金申请",
+      "sys": "学工",
+      "url": "https://ehall.haut.edu.cn/main.html",
+      "needLogin": true,
+      "keywords": [
+        "奖学金",
+        "荣誉称号",
+        "评优",
+        "三好",
+        "国奖",
+        "励志"
+      ],
+      "note": "与综测成绩挂钩，注意申报窗口"
+    },
+    {
+      "name": "毕业生就业证明材料",
+      "sys": "就业",
+      "url": "https://ehall.haut.edu.cn/main.html",
+      "needLogin": true,
+      "keywords": [
+        "就业",
+        "三方",
+        "就业推荐表",
+        "证明",
+        "派遣",
+        "档案"
+      ],
+      "note": "三方与推荐表的盖章流程在办事大厅"
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1115">
+<title>河南工业大学 · 信息聚合检索</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#fff; --panel2:#f1f3f6; --line:#e3e6eb; --line2:#d7dbe2;
+  --ink:#15181d; --ink2:#4a515c; --ink3:#7d848f; --accent:#2f6fed; --accent2:#e8f0ff;
+  --ok:#1f9d55; --warn:#b06f0b; --bad:#c0392b; --radius:14px; --radius-sm:10px;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0d0f13; --panel:#15181e; --panel2:#1c2028; --line:#242a34; --line2:#313844;
+    --ink:#e7eaef; --ink2:#aab2bf; --ink3:#7b8493; --accent:#6f9dff; --accent2:#1b2740;
+    --ok:#4ed08a; --warn:#e0b25a; --bad:#ff7b6b; }
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand{font-weight:700;font-size:17px;letter-spacing:.2px}
+.brand small{font-weight:400;color:var(--ink3);margin-left:8px;font-size:12px}
+.grow{flex:1}
+.btn{border:1px solid var(--line2);background:var(--panel);color:var(--ink2);
+  border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.searchbar{display:flex;gap:10px;margin:6px 0 14px}
+.searchbar input{flex:1;min-width:0;padding:13px 16px;border-radius:var(--radius);border:1px solid var(--line2);
+  background:var(--panel);color:var(--ink);font-size:15px;outline:none}
+.searchbar input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent2)}
+.searchbar button{padding:0 22px;border:none;border-radius:var(--radius);background:var(--accent);
+  color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line2);background:var(--panel);color:var(--ink2);border-radius:999px;
+  padding:6px 13px;font-size:13px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip .n{font-size:11px;opacity:.72}
+select{border:1px solid var(--line2);background:var(--panel);color:var(--ink2);border-radius:999px;
+  padding:6px 10px;font-size:13px}
+.status{color:var(--ink3);font-size:12.5px;margin:2px 0 14px;min-height:18px}
+.status b{color:var(--ink2);font-weight:600}
+.group{margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.group h2{font-size:13.5px;font-weight:700;color:var(--ink2);margin:0;letter-spacing:.3px}
+.group .tag{font-size:11.5px;color:var(--ink3)}
+.group .rule{flex:1;height:1px;background:var(--line)}
+.cards{display:grid;gap:10px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card .top{display:flex;gap:10px;align-items:flex-start}
+.card .title{font-weight:600;font-size:15px;line-height:1.45;flex:1;min-width:0}
+.card .title em{font-style:normal;background:var(--accent2);color:var(--accent);border-radius:4px;padding:0 2px}
+.card .snip{color:var(--ink2);font-size:13.5px;margin-top:6px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;
+  font-size:12px;color:var(--ink3)}
+.badge{border-radius:6px;padding:2px 8px;background:var(--panel2);color:var(--ink2);font-size:11.5px;
+  border:1px solid var(--line)}
+.badge.campus{background:var(--accent2);color:var(--accent);border-color:transparent}
+.badge.intranet{background:rgba(176,111,11,.12);color:var(--warn);border-color:transparent}
+.badge.social{background:rgba(192,57,43,.1);color:var(--bad);border-color:transparent}
+.badge.kind{background:transparent;border-style:dashed}
+.empty{padding:36px 0;text-align:center;color:var(--ink3)}
+/* 设置抽屉 */
+.mask{position:fixed;inset:0;background:rgba(8,10,14,.45);opacity:0;pointer-events:none;transition:.2s}
+.mask.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,92vw);background:var(--panel);
+  border-left:1px solid var(--line);transform:translateX(102%);transition:transform .22s;z-index:5;
+  display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer header{padding:16px 18px;border-bottom:1px solid var(--line);margin:0}
+.drawer .body{padding:8px 18px 18px;overflow:auto}
+.drawer h3{font-size:12.5px;color:var(--ink3);text-transform:none;margin:18px 0 8px;font-weight:600}
+.src{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.src:last-child{border-bottom:none}
+.src input{margin-top:3px;width:16px;height:16px;accent-color:var(--accent)}
+.src .name{font-size:14px}
+.src .hint{font-size:11.5px;color:var(--ink3);line-height:1.5}
+.drawer .foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px}
+.primary{flex:1;border:none;background:var(--accent);color:#fff;border-radius:10px;padding:10px;font-size:14px;cursor:pointer}
+@media (max-width:640px){
+  .wrap{padding:14px 12px 56px}
+  .searchbar input{padding:12px 14px;font-size:16px}
+  .card{padding:12px 13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">河南工业大学 · 信息聚合检索<small>校内公告 / 教务 / 内网 / 公众号 / 校园墙 / 社交平台</small></div>
+    <div class="grow"></div>
+    <button class="btn" id="openSettings">设置</button>
+  </header>
+
+  <form class="searchbar" id="form">
+    <input id="q" placeholder="搜点什么：转专业、宿舍、补考、食堂……" autocomplete="off" autofocus>
+    <button type="submit">搜索</button>
+  </form>
+
+  <div class="filters">
+    <div class="chips" id="chips"></div>
+    <div class="grow"></div>
+    <select id="since" title="时间范围">
+      <option value="0">不限时间</option>
+      <option value="30">近一个月</option>
+      <option value="180">近半年</option>
+      <option value="365">近一年</option>
+    </select>
+    <select id="sort" title="排序">
+      <option value="rel">按相关</option>
+      <option value="time">按最新</option>
+    </select>
+  </div>
+
+  <div class="status" id="status">输入关键词开始检索。校内这一路是「列表页 + 正文抽查」，不是全文索引。</div>
+  <div id="results"></div>
+</div>
+
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer" aria-label="设置">
+  <header style="display:flex;align-items:center">
+    <div class="brand" style="font-size:15px">检索设置</div>
+    <div class="grow"></div>
+    <button class="btn" id="closeSettings">关闭</button>
+  </header>
+  <div class="body">
+    <h3>启用的来源</h3>
+    <div id="srcList"></div>
+    <h3>每个来源的条数</h3>
+    <select id="limitSel" style="width:100%">
+      <option value="5">5 条</option>
+      <option value="8" selected>8 条</option>
+      <option value="12">12 条</option>
+      <option value="20">20 条</option>
+    </select>
+    <h3>校内公告正文抽查</h3>
+    <label class="src" style="border:none">
+      <input type="checkbox" id="deepChk" checked>
+      <span><span class="name">标题没命中时抽查正文</span>
+        <span class="hint">最多 30 篇，慢一些，但「宿舍」这类只在正文里出现的词才搜得到</span></span>
+    </label>
+    <p class="hint" style="font-size:11.5px;color:var(--ink3);margin-top:16px">
+      抖音 / 微博 / 视频号 / 贴吧 没有可用的公开检索接口（抖音要签名、微博要登录、贴吧回 403），
+      这几家给的是「去站内搜」的直达卡，点开由你在已登录的浏览器里完成检索。
+    </p>
+  </div>
+  <div class="foot">
+    <button class="primary" id="saveSettings">保存并重搜</button>
+  </div>
+</aside>
+
+<script>
+const CATS = [
+  { id: 'all',      label: '全部' },
+  { id: 'campus',   label: '校内公告' },
+  { id: 'intranet', label: '内网系统' },
+  { id: 'wechat',   label: '公众号' },
+  { id: 'wall',     label: '校园墙' },
+  { id: 'social',   label: '社交平台' },
+  { id: 'engine',   label: '通用引擎' },
+];
+const CAT_LABEL = Object.fromEntries(CATS.map((c) => [c.id, c.label]));
+const KEY = 'hautsearch.settings.v1';
+const DEFAULTS = { sources: ['campus', 'jwc', 'intranet', 'weixin', 'wall', 'bili', 'platform', 'bing'], limit: 8, deep: true };
+
+let SOURCES = [];
+let settings = load();
+let cat = 'all';
+let last = null;
+
+function load() {
+  try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return { ...DEFAULTS }; }
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(settings)); }
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function mark(text, q) {
+  const t = esc(text);
+  if (!q) return t;
+  const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return t.replace(new RegExp(safe, 'gi'), (m) => '<em>' + m + '</em>');
+}
+
+async function boot() {
+  const r = await fetch('/api/sources').then((x) => x.json()).catch(() => null);
+  SOURCES = (r && r.sources) || [];
+  renderChips();
+  renderSources();
+  $('#limitSel').value = String(settings.limit);
+  $('#deepChk').checked = !!settings.deep;
+  // 支持用链接直接带查询：/?q=宿舍&cat=campus
+  const pre = new URLSearchParams(location.search).get('q');
+  if (pre) { $('#q').value = pre; run(); }
+}
+
+function renderChips(counts) {
+  const total = counts ? Object.values(counts).reduce((a, b) => a + b, 0) : 0;
+  $('#chips').innerHTML = CATS.map((c) => {
+    const n = !counts ? '' : `<span class="n">${c.id === 'all' ? total : (counts[c.id] || 0)}</span>`;
+    return `<button class="chip" data-cat="${c.id}" aria-pressed="${cat === c.id}">${c.label}${n}</button>`;
+  }).join('');
+}
+
+function renderSources() {
+  $('#srcList').innerHTML = SOURCES.map((s) => {
+    const on = settings.sources.includes(s.id);
+    const hint = s.kind === 'link' ? '无公开接口，给站内直达卡'
+      : s.kind === 'system' ? '探活 + 系统状态卡（需校园网 / 登录）'
+      : '返回检索条目';
+    return `<label class="src"><input type="checkbox" data-src="${s.id}" ${on ? 'checked' : ''}>
+      <span><span class="name">${esc(s.label)}</span><span class="hint">${hint}</span></span></label>`;
+  }).join('');
+}
+
+async function run() {
+  const q = $('#q').value.trim();
+  if (!q) { $('#status').textContent = '先输入关键词。'; return; }
+  const src = settings.sources.join(',');
+  $('#status').textContent = '检索中…';
+  $('#results').innerHTML = '';
+  const url = `/api/search?q=${encodeURIComponent(q)}&sources=${encodeURIComponent(src)}&limit=${settings.limit}` +
+    `&deep=${settings.deep ? 1 : 0}&since=${$('#since').value}&sort=${$('#sort').value}`;
+  const t0 = Date.now();
+  let data;
+  try { data = await fetch(url).then((r) => r.json()); }
+  catch (e) { $('#status').textContent = '请求失败：' + e.message; return; }
+  if (!data.ok) { $('#status').textContent = '出错：' + (data.error || '未知'); return; }
+  last = { ...data, q, at: Date.now() };
+  const counts = {};
+  data.groups.forEach((g) => { if (g.count) counts[g.cat] = (counts[g.cat] || 0) + g.count; });
+  renderChips(counts);
+  paint();
+}
+
+function paint() {
+  if (!last) return;
+  const { items, groups, q } = last;
+  const list = items.filter((it) => cat === 'all' || it.cat === cat);
+  const blocked = (last.blocked || []);
+  const gcount = groups.filter((g) => g.count > 0).length;
+  $('#status').innerHTML = `「<b>${esc(q)}</b>」共 <b>${list.length}</b> 条 · ${gcount} 个来源有结果 · ${last.ms} ms` +
+    (blocked.length ? ` · <span style="color:var(--warn)">${blocked.map((b) => esc(b.label) + ' 失败').join('、')}</span>` : '');
+  if (!list.length) { $('#results').innerHTML = '<div class="empty">这一类没有结果，换个词或放宽时间筛选。</div>'; return; }
+
+  const byGroup = new Map();
+  for (const it of list) {
+    const k = it.cat;
+    if (!byGroup.has(k)) byGroup.set(k, []);
+    byGroup.get(k).push(it);
+  }
+  const order = CATS.map((c) => c.id).filter((c) => c !== 'all');
+  $('#results').innerHTML = order.filter((k) => byGroup.has(k)).map((k) => {
+    const arr = byGroup.get(k);
+    return `<div class="group"><h2>${CAT_LABEL[k] || k}</h2><span class="tag">${arr.length} 条</span><span class="rule"></span></div>
+      <div class="cards">${arr.map((it) => card(it, q)).join('')}</div>`;
+  }).join('');
+}
+
+function card(it, q) {
+  const badge = `<span class="badge ${it.cat}">${esc(it.sourceLabel)}</span>`;
+  const kind = it.kind === 'link' ? '<span class="badge kind">站内直达</span>'
+    : it.kind === 'system' ? '<span class="badge kind">系统状态</span>'
+    : it.kind === 'down' ? '<span class="badge kind">不可达</span>' : '';
+  const meta = it.meta ? `<span>${esc(it.meta)}</span>` : '';
+  const date = it.date ? `<span>${esc(it.date)}</span>` : '';
+  const snip = it.snippet ? `<div class="snip">${mark(it.snippet, '')}</div>` : '';
+  return `<a class="card" href="${esc(it.url)}" target="_blank" rel="noreferrer noopener">
+    <div class="top"><div class="title">${mark(it.title, q)}</div></div>
+    ${snip}
+    <div class="foot">${badge}${kind}${date}${meta}</div>
+  </a>`;
+}
+
+// 交互
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); run(); });
+$('#chips').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  cat = b.dataset.cat; renderChips(last ? countsOf(last) : null); paint();
+});
+function countsOf(data) {
+  const c = {};
+  data.groups.forEach((g) => { if (g.count) c[g.cat] = (c[g.cat] || 0) + g.count; });
+  return c;
+}
+$('#since').addEventListener('change', run);
+$('#sort').addEventListener('change', run);
+$('#openSettings').addEventListener('click', () => { $('#drawer').classList.add('on'); $('#mask').classList.add('on'); });
+$('#closeSettings').addEventListener('click', close);
+$('#mask').addEventListener('click', close);
+function close() { $('#drawer').classList.remove('on'); $('#mask').classList.remove('on'); }
+$('#saveSettings').addEventListener('click', () => {
+  settings.sources = [...document.querySelectorAll('#srcList input:checked')].map((x) => x.dataset.src);
+  settings.limit = Number($('#limitSel').value);
+  settings.deep = $('#deepChk').checked;
+  save(); close(); renderSources(); run();
+});
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+boot();
+</script>
+</body>
+</html>
