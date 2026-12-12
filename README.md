@@ -97,3 +97,26 @@ OPTIONS https://portal-service.haut.edu.cn/v2/service/showAll
 
 票据只写 localStorage（`hs-token` / `hs-mine`），点「清除」即删；页面没有任何上报。
 过期时间到了会直接提示「这张票已过期」，不会拿旧票硬试。
+
+<!-- kit:limits:begin -->
+
+## 已知限制
+
+- 索引是标题级（抓标题 + 摘要），不是全文检索，正文里的词搜不到。
+- 办事大厅的服务列表需要本机跑登录桥（`ehall-login.js`）才能取到，网页端不带凭据。
+- 各站点结构不同，靠规则解析，站点改版后需要更新 `sources/`。
+
+<!-- kit:limits:end -->
+
+<!-- kit:footer -->
+
+---
+
+## 许可证
+
+本仓库以 **MIT** 许可发布，见 [LICENSE](LICENSE)。转载、二次开发请保留版权声明。
+
+## 反馈
+
+- 问题与建议：本仓库 Issues
+- 交流群：QQ 群 **1131347924**（[一键加群](https://qm.qq.com/q/6AIIn87Luo)）

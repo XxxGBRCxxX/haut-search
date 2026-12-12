@@ -2,10 +2,11 @@
 chcp 65001 >nul
 REM 每日增量：只抓新出现的 URL，然后重建静态索引并同步到站点目录
 REM 挂计划任务（管理员 PowerShell 一条）：
-REM   schtasks /Create /TN "haut-search-daily" /SC DAILY /ST 07:30 /TR "\"D:\DeepSeek Works\tools\10-haut-search\run-daily.bat\""
+REM   schtasks /Create /TN "haut-search-daily" /SC DAILY /ST 07:30 /TR "\"%~dp0run-daily.bat\""
 setlocal
 cd /d "%~dp0"
-set NODE=C:\Users\xxxgb\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe
+REM node 在 PATH 里就用 node，否则改成你自己的 node.exe 完整路径
+set NODE=node
 
 echo [1/3] 增量抓取
 "%NODE%" indexer.js --incremental
@@ -18,7 +19,7 @@ if errorlevel 1 goto err
 echo [3/3] 发布（构建 + 拷进主页仓库，推送需要你手动跑 git）
 call "%R%site\_gen\sync.bat" >nul 2>&1
 echo   站点已重建：%R%_work\github-stage\XxxGBRCxxX.github.io
-echo   推送：cd /d "D:\DeepSeek Works\_work\github-stage\XxxGBRCxxX.github.io" ^&^& git add -A ^&^& git commit -m "daily index" ^&^& git push
+echo   推送：cd /d "%R%_work\github-stage\XxxGBRCxxX.github.io" ^&^& git add -A ^&^& git commit -m "daily index" ^&^& git push
 exit /b 0
 
 :err
