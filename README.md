@@ -4,9 +4,9 @@
 
 > 本项目已转为闭源分发，仓库仅保留下载链接与使用说明。
 
-## 下载
+## 下载（最新版直链）
 
-- 离线包：[haut-search-20261225.zip](https://github.com/XxxGBRCxxX/haut-search/releases/download/v2026.12.25/haut-search-20261225.zip)
+- 离线包：[haut-search-20261225.zip](https://github.com/XxxGBRCxxX/haut-search/raw/main/versions/haut-search-20261225.zip)
   - 大小：229187 字节；SHA-256：`e1dca25d98443627bc4da0696ab30af5dbeec2f52c540e29052930a6ec42b995`
 - 在线版：<https://XxxGBRCxxX.github.io/hs/>
 
